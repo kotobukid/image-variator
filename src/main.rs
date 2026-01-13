@@ -52,7 +52,7 @@ fn main() -> Result<()> {
     let bg_templates = load_effects(&args.background)?;
     let source_files = fs::read_dir(&args.source)?
         .filter_map(|entry| entry.ok())
-        .filter(|entry| entry.path().extension().map_or(false, |ext| ext == "svg"))
+        .filter(|entry| entry.path().extension().is_some_and(|ext| ext == "svg"))
         .collect::<Vec<_>>();
 
     let mut font_db = usvg::fontdb::Database::new();
@@ -141,13 +141,12 @@ fn apply_effect(svg_content: &str, effect_template: &str, bg_template: &str, eff
             if let Some(end) = target_xml[start..].find("}}") {
                 let placeholder = &target_xml[start..start + end + 2];
                 let parts: Vec<&str> = placeholder[9..placeholder.len() - 2].split('_').collect();
-                if parts.len() == 2 {
-                    if let (Ok(min), Ok(max)) = (parts[0].parse::<f64>(), parts[1].parse::<f64>()) {
+                if parts.len() == 2
+                    && let (Ok(min), Ok(max)) = (parts[0].parse::<f64>(), parts[1].parse::<f64>()) {
                         let val = rng.gen_range(min..max);
                         *target_xml = target_xml.replace(placeholder, &val.to_string());
                         continue;
                     }
-                }
             }
             break; 
         }
@@ -156,13 +155,11 @@ fn apply_effect(svg_content: &str, effect_template: &str, bg_template: &str, eff
     let mut doc = svg_content.to_string();
     
     // <defs>タグの挿入（なければ追加）
-    if !doc.contains("<defs>") {
-        if let Some(pos) = doc.find("<svg") {
-            if let Some(end_of_svg_tag) = doc[pos..].find(">") {
+    if !doc.contains("<defs>")
+        && let Some(pos) = doc.find("<svg")
+            && let Some(end_of_svg_tag) = doc[pos..].find(">") {
                 doc.insert_str(pos + end_of_svg_tag + 1, "\n<defs>\n</defs>");
             }
-        }
-    }
     
     // defsにエフェクトと背景パターン定義を追加
     if let Some(pos) = doc.find("</defs>") {
@@ -202,14 +199,13 @@ fn apply_effect(svg_content: &str, effect_template: &str, bg_template: &str, eff
     let target_pattern = "id=\"target\"";
     if let Some(pos) = doc.find(target_pattern) {
         // 背景の挿入 (g#targetの最初の子要素として)
-        if !bg_xml.is_empty() {
-            if let Some(opening_bracket_rel_pos) = doc[pos..].find(">") {
+        if !bg_xml.is_empty()
+            && let Some(opening_bracket_rel_pos) = doc[pos..].find(">") {
                 let opening_bracket_pos = pos + opening_bracket_rel_pos;
                 let insert_bg_pos = opening_bracket_pos + 1;
                 let bg_rect = format!("\n<rect width=\"{}\" height=\"{}\" fill=\"url(#bg-{})\" stroke-width=\"0\" />", width, height, effect_id);
                 doc.insert_str(insert_bg_pos, &bg_rect);
             }
-        }
 
         // フィルターまたはトランスフォームの適用
         // 背景挿入後に再度位置を確認
@@ -222,12 +218,11 @@ fn apply_effect(svg_content: &str, effect_template: &str, bg_template: &str, eff
             }
             
             // テンプレートに <transform という独自タグが含まれていれば、その中身をtransform属性として適用
-            if let Some(t_start) = effect_xml.find("<transform>") {
-                if let Some(t_end) = effect_xml[t_start..].find("</transform>") {
+            if let Some(t_start) = effect_xml.find("<transform>")
+                && let Some(t_end) = effect_xml[t_start..].find("</transform>") {
                     let transform_val = &effect_xml[t_start + 11..t_start + t_end];
                     doc.insert_str(insert_attr_pos, &format!(" transform=\"{}\"", transform_val.trim()));
                 }
-            }
         }
     }
 
@@ -235,8 +230,10 @@ fn apply_effect(svg_content: &str, effect_template: &str, bg_template: &str, eff
 }
 
 fn render_svg(svg_content: &str, output_path: &Path, font_db: &Arc<usvg::fontdb::Database>) -> Result<()> {
-    let mut options = usvg::Options::default();
-    options.fontdb = Arc::clone(font_db);
+    let options = usvg::Options {
+        fontdb: Arc::clone(font_db),
+        ..Default::default()
+    };
     let rtree = usvg::Tree::from_str(svg_content, &options)?;
 
     let pixmap_size = rtree.size().to_int_size();
