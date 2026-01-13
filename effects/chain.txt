@@ -1,0 +1,7 @@
+<filter id="effect-{{ID}}">
+  <feGaussianBlur stdDeviation="2" result="blur" />
+  <feColorMatrix in="blur" type="hueRotate" values="{{RANDOM_0_360}}" result="color" />
+  <feComponentTransfer in="color">
+    <feFuncA type="linear" slope="0.7" />
+  </feComponentTransfer>
+</filter>
