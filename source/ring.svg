@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" xmlns:bx="https://boxy-svg.com">
+  <g id="target">
+    <path d="M 229.846 275.432 m -171.305 0 a 171.305 108.467 0 1 0 342.61 0 a 171.305 108.467 0 1 0 -342.61 0 Z M 229.846 275.432 m -102.783 0 a 102.783 65.08 0 0 1 205.566 0 a 102.783 65.08 0 0 1 -205.566 0 Z" bx:shape="ring 229.846 275.432 102.783 65.08 171.305 108.467 1@2c30193a" style="stroke: rgb(0, 0, 0); fill: rgb(41, 122, 5);"/>
+  </g>
+</svg>

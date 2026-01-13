@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" xmlns:bx="https://boxy-svg.com">
+  <g id="target">
+    <path d="M 43.186 36.468 H 441.459 V 382.917 H 43.186 V 36.468 Z M 157.228 140.043 V 279.342 H 327.417 V 140.043 H 157.228 Z" bx:shape="frame 43.186 36.468 398.273 346.449 114.042 103.575 0 0 0 0 1@dca49438" style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0); transform-box: fill-box; transform-origin: 50% 50%;" transform="matrix(0.968306, 0.249766, -0.249766, 0.968306, 21.586815, 43.186239)"/>
+  </g>
+</svg>

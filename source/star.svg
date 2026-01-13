@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" xmlns:bx="https://boxy-svg.com">
+  <defs>
+    <radialGradient gradientUnits="userSpaceOnUse" cx="266.795" cy="326.072" r="155.163" id="gradient-0" gradientTransform="matrix(0.969075, 0.766948, -0.620585, 0.784139, 167.375271, -207.041595)">
+      <stop offset="0" style="stop-color: rgb(255, 232, 0);"/>
+      <stop offset="1" style="stop-color: rgb(57.21% 54.972% 16.08%)"/>
+    </radialGradient>
+  </defs>
+  <g id="target">
+    <path d="M 266.75 104.733 L 305.108 215.085 L 421.913 217.465 L 328.815 288.047 L 362.646 399.871 L 266.75 333.14 L 170.854 399.871 L 204.685 288.047 L 111.587 217.465 L 228.392 215.085 Z" bx:shape="star 266.75 267.881 163.148 163.148 0.4 5 1@78ef92e9" style="stroke: rgb(0, 0, 0); fill: url(&quot;#gradient-0&quot;);"/>
+  </g>
+</svg>

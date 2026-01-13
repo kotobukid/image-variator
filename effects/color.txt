@@ -1,0 +1,3 @@
+<filter id="effect-{{ID}}">
+  <feColorMatrix type="hueRotate" values="{{RANDOM_0_360}}" />
+</filter>

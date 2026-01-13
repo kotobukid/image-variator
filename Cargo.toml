@@ -4,3 +4,10 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+resvg = "0.44"
+usvg = "0.44"
+tiny-skia = "0.11"
+roxmltree = "0.20"
+rand = "0.8"
+clap = { version = "4.5", features = ["derive"] }
+anyhow = "1.0"

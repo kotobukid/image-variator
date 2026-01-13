@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" xmlns:bx="https://boxy-svg.com">
+  <g id="target">
+    <path style="fill: rgb(216, 216, 216); stroke: rgb(0, 0, 0);" transform="matrix(0.959693, 0, 0, 0.936055, -233.489243, -241.094589)" d="M 557 460 A 101.5 101.5 0 1 1 455.5 358.5 L 455.5 460 Z" bx:shape="pie 455.5 460 0 101.5 90 360 1@ecbb221d"/>
+  </g>
+</svg>
